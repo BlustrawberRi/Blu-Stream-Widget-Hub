@@ -26,6 +26,8 @@ public partial class ChatBubble : MarginContainer
 	[Export] RichTextLabel ChatterNameLabel;
 	[Export] RichTextLabel ChatterMessageLabel;
 
+	[Export] public AnimationPlayer AnimationPlayer;
+
 	private string _chatterName;
 	private string _chatterMessage;
 
@@ -37,8 +39,8 @@ public partial class ChatBubble : MarginContainer
 
 	public void SetBubble(String name, String message)
 	{
-		SetMessageText(message);
-		SetChatterName(name);
+		ChatterName = name;
+		ChatterMessage = message;
 	}
 	public void SetMessageText(String message)
 	{
@@ -52,5 +54,16 @@ public partial class ChatBubble : MarginContainer
 		if (ChatterNameLabel == null) return;
 
 		ChatterNameLabel.Text = name;
+		Name = "Bubble " + name;
+	}
+
+	public void Appear()
+	{
+		AnimationPlayer.Play("cloud_on");
+	}
+
+	public void Disappear()
+	{
+		AnimationPlayer.Play("cloud_off");
 	}
 }

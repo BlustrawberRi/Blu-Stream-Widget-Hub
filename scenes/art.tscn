@@ -66,13 +66,13 @@ grow_vertical = 1
 windowTitleString = "[b]blustrawberri art[/b]"
 
 [node name="OlArtWindowBorderWaterfall" type="Sprite2D" parent="ArtWindow"]
-z_index = 11
+z_index = 1
 position = Vector2(499.98633, 870.25006)
 scale = Vector2(1.0389831, 1.0389831)
 texture = ExtResource("3_ubxw6")
 
 [node name="Chat" parent="." instance=ExtResource("5_n6vwr")]
-z_index = 10
+z_index = 20
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0

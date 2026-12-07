@@ -20,10 +20,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+alignment = 2
 script = ExtResource("1_kx6l5")
 ChatBubbleReference = ExtResource("1_3iwwn")
 
-[node name="ChatBubble" parent="Chat" instance=ExtResource("1_3iwwn")]
+[node name="Bubble Zoggga2" parent="Chat" instance=ExtResource("1_3iwwn")]
 layout_mode = 2
 ChatterName = "Zoggga"
 ChatterMessage = "Hi bluu"

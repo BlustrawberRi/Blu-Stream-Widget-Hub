@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://btotlxjs3uk8b"]
+[gd_scene load_steps=12 format=3 uid="uid://btotlxjs3uk8b"]
 
 [ext_resource type="Texture2D" uid="uid://0vwaq66iypo1" path="res://img/chat/chat_avatar.webp" id="1_bx5cf"]
 [ext_resource type="Script" uid="uid://bqk6qparf6udt" path="res://scripts/Chat/ChatBubble.cs" id="1_jkm6u"]
@@ -30,13 +30,25 @@ tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
+"update": 0,
 "values": [1.0]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
 
-[sub_resource type="Animation" id="Animation_vin2u"]
-resource_name = "cloud_on"
-length = 2.0
+[sub_resource type="Animation" id="Animation_p1sly"]
+resource_name = "cloud_off"
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -44,15 +56,44 @@ tracks/0/path = NodePath(".:modulate:a")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 2),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_vin2u"]
+resource_name = "cloud_on"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate:a")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.225, 0.225), Vector2(1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_p1sly"]
 _data = {
 &"RESET": SubResource("Animation_jkm6u"),
+&"cloud_off": SubResource("Animation_p1sly"),
 &"cloud_on": SubResource("Animation_vin2u")
 }
 
@@ -60,17 +101,20 @@ _data = {
 offsets = PackedFloat32Array(0.7744108, 1)
 colors = PackedColorArray(1, 0.801833, 0.59, 1, 1, 1, 1, 0)
 
-[node name="ChatBubble" type="MarginContainer" node_paths=PackedStringArray("ChatterNameLabel", "ChatterMessageLabel")]
+[node name="ChatBubble" type="MarginContainer" node_paths=PackedStringArray("ChatterNameLabel", "ChatterMessageLabel", "AnimationPlayer")]
 offset_right = 307.0
 offset_bottom = 157.0
+size_flags_vertical = 0
 script = ExtResource("1_jkm6u")
 ChatterName = "Zogga"
 ChatterMessage = "Messageg ejrkfahrk wekrfhikfrwehkif huwehf uwehf"
 ChatterNameLabel = NodePath("HBoxContainer/Container/ChatterNameLabel")
 ChatterMessageLabel = NodePath("HBoxContainer/Container/TextMargin/ChatterText")
+AnimationPlayer = NodePath("AnimationPlayer")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 2
+size_flags_vertical = 0
 theme_override_constants/separation = -9
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer"]
@@ -140,6 +184,7 @@ vertical_alignment = 1
 libraries = {
 &"": SubResource("AnimationLibrary_p1sly")
 }
+speed_scale = 0.487
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="."]
 visible = false
