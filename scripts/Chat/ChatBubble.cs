@@ -22,7 +22,15 @@ public partial class ChatBubble : MarginContainer
 		}
 		get => _chatterMessage;
 	}
-	[Export] public Color nameLabelColor;
+	[Export] public Color ChatterColor
+    {
+		set
+		{
+			_chatterColor = value;
+			SetChatterColor(value);
+		}
+		get => _chatterColor;
+	}
 
 	
 	[Export] RichTextLabel ChatterNameLabel;
@@ -32,17 +40,20 @@ public partial class ChatBubble : MarginContainer
 
 	private string _chatterName;
 	private string _chatterMessage;
+	public Color _chatterColor;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		SetBubble(ChatterName, ChatterMessage);
+		SetBubble(ChatterName, ChatterMessage, ChatterColor);
+		SetChatterColor(ChatterColor);
 	}
 
-	public void SetBubble(String name, String message)
+	public void SetBubble(String name, String message, Color color)
 	{
 		ChatterName = name;
 		ChatterMessage = message;
+		ChatterColor = color;
 	}
 	public void SetMessageText(String message)
 	{
@@ -57,6 +68,13 @@ public partial class ChatBubble : MarginContainer
 
 		ChatterNameLabel.Text = name;
 		Name = "Bubble " + name;
+	}
+
+	public void SetChatterColor(Color color)
+    {
+		if (ChatterNameLabel == null) return;
+
+		ChatterNameLabel.AddThemeColorOverride("default_color", color);
 	}
 
 	public void Appear()

@@ -22,7 +22,7 @@ public partial class Chat : VBoxContainer
 	{
 		GD.Print("Chat bobble");
 		ChatBubble bubble = ChatBubbleReference.Instantiate<ChatBubble>();
-		bubble.SetBubble(message.User.Login, message.Text);
+		bubble.SetBubble(message.User.Login, message.Text, new Color(message.User.Color));
 
 		bubble.Modulate = new Color(r:bubble.Modulate.R, g:bubble.Modulate.G, b: bubble.Modulate.B, a: 0);
 		AddChild(bubble);
