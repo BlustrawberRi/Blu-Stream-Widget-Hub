@@ -1,4 +1,4 @@
-[gd_resource type="StyleBoxTexture" load_steps=3 format=3 uid="uid://bw7atxwpucmx5"]
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://bw7atxwpucmx5"]
 
 [sub_resource type="Gradient" id="Gradient_x0ir1"]
 colors = PackedColorArray(0.89, 0.89, 0.8366, 1, 0.85, 0.84305835, 0.79050004, 1)

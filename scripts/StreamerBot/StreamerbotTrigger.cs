@@ -7,7 +7,7 @@ using System.Collections.Generic;
 /// <summary>
 /// Please Name <EventSource><EventType>
 /// </summary>
-public abstract class StreamerbotTrigger
+public abstract partial class StreamerbotTrigger : GodotObject
 {
 
     public StreamerbotTrigger(Dictionary data)
@@ -88,10 +88,10 @@ public abstract class StreamerbotTrigger
         return value;
     }
 
-    public bool? DataToBool(Dictionary data, string[] path)
+    public bool DataToBool(Dictionary data, string[] path)
     {
         Dictionary next = data;
-        bool? value = null;
+        bool value = false;
         for (int i = 0; i < path.Length; i++)
         {
             try
@@ -106,7 +106,7 @@ public abstract class StreamerbotTrigger
             catch (ArgumentNullException e)
             {
                 GD.PrintErr("Could not translate streamer bot event data to object: " + e);
-                return null;
+                return false;
             }
         }
         return value;

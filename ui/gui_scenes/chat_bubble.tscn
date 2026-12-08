@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://btotlxjs3uk8b"]
+[gd_scene format=3 uid="uid://btotlxjs3uk8b"]
 
 [ext_resource type="Texture2D" uid="uid://0vwaq66iypo1" path="res://img/chat/chat_avatar.webp" id="1_bx5cf"]
 [ext_resource type="Script" uid="uid://bqk6qparf6udt" path="res://scripts/Chat/ChatBubble.cs" id="1_jkm6u"]
@@ -45,6 +45,18 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector2(1, 1)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HBoxContainer/TextureRect:offset_transform_scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_p1sly"]
 resource_name = "cloud_off"
@@ -64,7 +76,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_vin2u"]
 resource_name = "cloud_on"
-length = 0.2
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -87,23 +99,39 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0.225, 0.225), Vector2(1, 1)]
+"values": [Vector2(0, 0), Vector2(1, 1)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HBoxContainer/TextureRect:offset_transform_scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.13333334, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_p60pa"]
+resource_name = "cloud_wiggle"
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_p1sly"]
 _data = {
 &"RESET": SubResource("Animation_jkm6u"),
 &"cloud_off": SubResource("Animation_p1sly"),
-&"cloud_on": SubResource("Animation_vin2u")
+&"cloud_on": SubResource("Animation_vin2u"),
+&"cloud_wiggle": SubResource("Animation_p60pa")
 }
 
 [sub_resource type="Gradient" id="Gradient_p1sly"]
 offsets = PackedFloat32Array(0.7744108, 1)
 colors = PackedColorArray(1, 0.801833, 0.59, 1, 1, 1, 1, 0)
 
-[node name="ChatBubble" type="MarginContainer" node_paths=PackedStringArray("ChatterNameLabel", "ChatterMessageLabel", "AnimationPlayer")]
+[node name="Chat Bubble" type="MarginContainer" unique_id=794251750 node_paths=PackedStringArray("ChatterNameLabel", "ChatterMessageLabel", "AnimationPlayer")]
 offset_right = 307.0
-offset_bottom = 157.0
+offset_bottom = 66.0
 size_flags_vertical = 0
 script = ExtResource("1_jkm6u")
 ChatterName = "Zogga"
@@ -112,24 +140,27 @@ ChatterNameLabel = NodePath("HBoxContainer/Container/ChatterNameLabel")
 ChatterMessageLabel = NodePath("HBoxContainer/Container/TextMargin/ChatterText")
 AnimationPlayer = NodePath("AnimationPlayer")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=545858642]
 layout_mode = 2
 size_flags_vertical = 0
+offset_transform_enabled = true
 theme_override_constants/separation = -9
 
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=1341035549]
 z_index = 1
 layout_mode = 2
 size_flags_vertical = 0
+offset_transform_enabled = true
 texture = ExtResource("1_bx5cf")
 stretch_mode = 2
 
-[node name="Container" type="MarginContainer" parent="HBoxContainer"]
+[node name="Container" type="MarginContainer" parent="HBoxContainer" unique_id=1793406774]
+custom_maximum_size = Vector2(300, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 
-[node name="ChatterNameLabel" type="RichTextLabel" parent="HBoxContainer/Container"]
+[node name="ChatterNameLabel" type="RichTextLabel" parent="HBoxContainer/Container" unique_id=1389096872]
 z_index = 1
 clip_contents = false
 layout_mode = 2
@@ -144,55 +175,55 @@ bbcode_enabled = true
 text = "Zogga"
 fit_content = true
 
-[node name="ChatBubbleBG" type="NinePatchRect" parent="HBoxContainer/Container"]
+[node name="ChatBubbleBG" type="NinePatchRect" parent="HBoxContainer/Container" unique_id=1671687982]
 modulate = Color(1, 1, 1, 0.50980395)
 custom_minimum_size = Vector2(50, 44.815)
 layout_mode = 2
 texture = ExtResource("2_jkm6u")
-patch_margin_left = 20
+patch_margin_left = 53
 patch_margin_top = 13
-patch_margin_right = 20
+patch_margin_right = 52
 patch_margin_bottom = 13
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[node name="TextMargin" type="MarginContainer" parent="HBoxContainer/Container"]
+[node name="TextMargin" type="MarginContainer" parent="HBoxContainer/Container" unique_id=1563172902]
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/margin_left = 11
+theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 11
+theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="ChatterText" type="RichTextLabel" parent="HBoxContainer/Container/TextMargin"]
-clip_contents = false
+[node name="ChatterText" type="RichTextLabel" parent="HBoxContainer/Container/TextMargin" unique_id=1230188575]
 custom_minimum_size = Vector2(100, 0)
+clip_contents = false
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_colors/default_color = Color(0.20784314, 0.27450982, 0.27058825, 1)
 theme_override_fonts/normal_font = ExtResource("4_p1sly")
 theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
-text = "Messageg ejrkfahrk wekrfhikfrwehkif huwehf uwehf"
+text = "Messageg ejrkfahrk"
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_p1sly")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=111340410]
+libraries/ = SubResource("AnimationLibrary_p1sly")
 speed_scale = 0.487
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
-visible = false
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1678563896]
 z_index = 1
 position = Vector2(31, 12)
+emitting = false
 amount = 3
 texture = ExtResource("6_vin2u")
 lifetime = 0.63
+one_shot = true
 explosiveness = 0.65
 emission_shape = 3
 emission_rect_extents = Vector2(20.54, 1)

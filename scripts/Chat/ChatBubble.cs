@@ -22,7 +22,9 @@ public partial class ChatBubble : MarginContainer
 		}
 		get => _chatterMessage;
 	}
+	[Export] public Color nameLabelColor;
 
+	
 	[Export] RichTextLabel ChatterNameLabel;
 	[Export] RichTextLabel ChatterMessageLabel;
 
@@ -65,5 +67,6 @@ public partial class ChatBubble : MarginContainer
 	public void Disappear()
 	{
 		AnimationPlayer.Play("cloud_off");
+
 	}
 }

@@ -1,7 +1,7 @@
 
 using Godot.Collections;
 
-public class TwitchChatMessage : StreamerbotTrigger
+public partial class TwitchChatMessage : StreamerbotTrigger
 {
     // todo: add all the other things
     public string Text;
@@ -25,7 +25,7 @@ public class TwitchChatMessage : StreamerbotTrigger
         public string Color;
         public bool Subscribed;
         public int MonthsSubscribed;
-        public int Id;
+        public string Id;
         public string Login;
         public string Name;
         public string Type;
@@ -37,7 +37,12 @@ public class TwitchChatMessage : StreamerbotTrigger
     {
         Text = DataToString(data, ["text"]);
         User.Login = DataToString(data, ["user", "login"]);
+        User.Id = DataToString(data, ["user", "id"]);
         User.Name = DataToString(data, ["user", "name"]);
+        User.Color = DataToString(data, ["user", "color"]);
+        User.Type = DataToString(data, ["user", "type"]);
+        User.Subscribed = DataToBool(data, ["user", "subscribed"]);
+        User.MonthsSubscribed = (int)DataToFloat(data, ["user", "monthsSubscribed"]);
         //User.Subscribed = DataToBool(data, ["user", "subscribed"]);
     }
 

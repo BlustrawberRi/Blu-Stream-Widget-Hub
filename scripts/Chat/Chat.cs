@@ -21,11 +21,13 @@ public partial class Chat : VBoxContainer
     }
 
 
-	public async void CreateNewBubble(String chatterName, String message)
-    {
+	public async void CreateNewBubble(TwitchChatMessage message)
+	{
+		GD.Print("Chat bobble");
 		ChatBubble bubble = ChatBubbleReference.Instantiate<ChatBubble>();
 		bubbles.Add(bubble);
-		bubble.SetBubble(chatterName, message);
+		bubble.SetBubble(message.User.Login, message.Text);
+
 		bubble.Modulate = new Color(r:bubble.Modulate.R, g:bubble.Modulate.G, b: bubble.Modulate.B, a: 0);
 
 		await DestroyOldBubbles();
