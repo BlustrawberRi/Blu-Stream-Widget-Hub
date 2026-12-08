@@ -1,13 +1,11 @@
-[gd_resource type="Resource" script_class="StreamStat" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="StreamStat" load_steps=2 format=3 uid="uid://dd3sohwgnxnm1"]
 
-[ext_resource type="Script" path="res://scripts/Stats/StreamStat.cs" id="1_8cmjo"]
+[ext_resource type="Script" uid="uid://b7k2brp34c2st" path="res://scripts/Stats/StreamStat.cs" id="1_8cmjo"]
 
 [resource]
 resource_name = "Productivity"
 script = ExtResource("1_8cmjo")
 StatName = "Productivity"
-Value = 5
-MinValue = 0
-MaxValue = 40
-StopAtMaxValue = false
+Value = 3
+MaxValue = 60
 saveAcrossSessions = true

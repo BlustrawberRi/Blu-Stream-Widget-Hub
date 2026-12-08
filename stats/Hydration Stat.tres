@@ -5,4 +5,4 @@
 [resource]
 script = ExtResource("1_7xx5d")
 StatName = "Hydration"
-Value = 100
+Value = 80

@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://ca4o52efp0j5g"]
+[gd_scene format=3 uid="uid://ca4o52efp0j5g"]
 
 [ext_resource type="Script" uid="uid://cxpj825dy4rxw" path="res://scripts/Productivity.cs" id="1_dgpwa"]
 [ext_resource type="PackedScene" uid="uid://de5m6cjd0lnj1" path="res://ui/gui_scenes/PomodoroWindow.tscn" id="2_byvgc"]
@@ -15,10 +15,10 @@
 [ext_resource type="Resource" uid="uid://dd3sohwgnxnm1" path="res://stats/Productivity_Stat.tres" id="9_onvwf"]
 [ext_resource type="PackedScene" uid="uid://b7xinwaojw88" path="res://ui/gui_scenes/MilkMerchant.tscn" id="11_1ua1e"]
 
-[node name="Productivity" type="Node2D"]
+[node name="Productivity" type="Node2D" unique_id=225725380]
 script = ExtResource("1_dgpwa")
 
-[node name="GUI" type="Control" parent="."]
+[node name="GUI" type="Control" parent="." unique_id=1565954914]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,7 +31,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 metadata/_edit_lock_ = true
 
-[node name="PomodoroWindow" parent="GUI" instance=ExtResource("2_byvgc")]
+[node name="PomodoroWindow" parent="GUI" unique_id=1961375661 instance=ExtResource("2_byvgc")]
 visible = false
 clip_children = 1
 z_index = 0
@@ -49,7 +49,7 @@ grow_vertical = 1
 mouse_filter = 0
 windowTitleString = "Pomodoro"
 
-[node name="ChatTodoWindow" parent="GUI" instance=ExtResource("4_byvgc")]
+[node name="ChatTodoWindow" parent="GUI" unique_id=916464445 instance=ExtResource("4_byvgc")]
 clip_children = 1
 z_index = 0
 custom_minimum_size = Vector2(0, 0)
@@ -66,7 +66,7 @@ grow_vertical = 1
 mouse_filter = 0
 windowTitleString = "Productivity"
 
-[node name="StatWindow" parent="GUI" instance=ExtResource("4_u6lee")]
+[node name="StatWindow" parent="GUI" unique_id=274508560 instance=ExtResource("4_u6lee")]
 clip_children = 1
 z_index = 0
 custom_minimum_size = Vector2(0, 0)
@@ -83,35 +83,35 @@ grow_vertical = 1
 mouse_filter = 0
 windowTitleString = "VTuber Stats"
 
-[node name="MilkMerchant" parent="GUI" instance=ExtResource("11_1ua1e")]
+[node name="MilkMerchant" parent="GUI" unique_id=547050975 instance=ExtResource("11_1ua1e")]
 RaidWaitTime = 25
 
-[node name="Productivity Goal Meter" parent="GUI" instance=ExtResource("3_dgpwa")]
+[node name="Productivity Goal Meter" parent="GUI" unique_id=123376499 instance=ExtResource("3_dgpwa")]
 layout_mode = 0
 offset_left = 1203.0
 offset_top = 44.0
 offset_right = 1529.0
 offset_bottom = 784.0
 
-[node name="Raid fireflies" parent="GUI" instance=ExtResource("8_ddokc")]
+[node name="Raid fireflies" parent="GUI" unique_id=2067375692 instance=ExtResource("8_ddokc")]
 layout_mode = 1
 
-[node name="Stat Manager" type="Node" parent="."]
+[node name="Stat Manager" type="Node" parent="." unique_id=1828925284]
 process_thread_group = 2
 process_thread_group_order = 0
 process_thread_messages = 1
 script = ExtResource("7_wd3be")
 Stats = Array[Object]([ExtResource("6_rghmn"), ExtResource("7_1ua1e"), ExtResource("9_onvwf")])
 
-[node name="EnergyWidget" type="Node" parent="Stat Manager"]
+[node name="EnergyWidget" type="Node" parent="Stat Manager" unique_id=699218187]
 script = ExtResource("5_wuwu2")
 EnergyStat = ExtResource("6_rghmn")
 streamLength = 300
 
-[node name="HydrationWidget" type="Node" parent="Stat Manager"]
+[node name="HydrationWidget" type="Node" parent="Stat Manager" unique_id=1769100396]
 script = ExtResource("7_rghmn")
 HydrationStat = ExtResource("7_1ua1e")
 
-[node name="ProductivityStatUpdaterWidget" type="Node" parent="Stat Manager"]
+[node name="ProductivityStatUpdaterWidget" type="Node" parent="Stat Manager" unique_id=150789880]
 script = ExtResource("8_hch00")
 productivityStat = ExtResource("9_onvwf")
