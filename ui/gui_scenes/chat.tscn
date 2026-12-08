@@ -17,11 +17,16 @@ size_flags_vertical = 3
 propagate_maximum_size = false
 layout_mode = 2
 size_flags_vertical = 3
-alignment = 2
+alignment = 1
 script = ExtResource("1_kx6l5")
 ChatBubbleReference = ExtResource("1_3iwwn")
 
 [node name="Bubble Zoggga" parent="Chat" unique_id=707577392 instance=ExtResource("1_3iwwn")]
+layout_mode = 2
+ChatterName = "Zoggga"
+ChatterMessage = "Hi bluu sdgkhlkgshgs  gsdiahgoi agoia goihdsaighisdoag hasgd giagoh oisahd goihsdaoig hioshdag shdgio saghsdoia"
+
+[node name="Bubble Zoggga2" parent="Chat" unique_id=794251750 instance=ExtResource("1_3iwwn")]
 layout_mode = 2
 ChatterName = "Zoggga"
 ChatterMessage = "Hi bluu"

@@ -1,24 +1,25 @@
-[gd_scene load_steps=2 format=3 uid="uid://b50f41ujf8ikx"]
+[gd_scene format=3 uid="uid://b50f41ujf8ikx"]
 
 [ext_resource type="PackedScene" uid="uid://bm5084bojhylv" path="res://scenes/art.tscn" id="1_8ywll"]
 
-[node name="Spout" type="Node2D"]
+[node name="Spout" type="Node2D" unique_id=1763696620]
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1005758144]
 offset_right = 1920.0
 offset_bottom = 1080.0
 stretch = true
 mouse_target = true
 
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
-handle_input_locally = false
-size = Vector2i(1920, 1080)
-render_target_update_mode = 4
-
-[node name="SpoutViewport2" type="SpoutViewport" parent="SubViewportContainer"]
+[node name="SpoutViewport2" type="SpoutViewport" parent="SubViewportContainer" unique_id=658634139]
 sender_name = "HELP"
 handle_input_locally = false
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
-[node name="Node2D" parent="SubViewportContainer/SpoutViewport2" instance=ExtResource("1_8ywll")]
+[node name="Node2D" parent="SubViewportContainer/SpoutViewport2" unique_id=2059901109 instance=ExtResource("1_8ywll")]
+
+[node name="Button" type="Button" parent="." unique_id=118141451]
+offset_left = 245.0
+offset_top = 189.0
+offset_right = 347.0
+offset_bottom = 258.0

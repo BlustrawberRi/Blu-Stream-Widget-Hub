@@ -196,6 +196,7 @@ texture = ExtResource("1_bx5cf")
 stretch_mode = 2
 
 [node name="Container" type="MarginContainer" parent="HBoxContainer" unique_id=1793406774]
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
@@ -244,7 +245,7 @@ theme_override_colors/default_color = Color(0.20784314, 0.27450982, 0.27058825, 
 theme_override_fonts/normal_font = ExtResource("4_p1sly")
 theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
-text = "Messageg ejrkfahrk wekrfhikfrwehkif huwehf uwehf"
+text = "Messageg ejrkfahrk wekrfhikfrwehkif huwehf uwehf Verdaustig  war's  und glasse wieben munkelten gorkicht im Gemank. Gar elump war der Pluckerwank und die gabben Schweißel frieben."
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
