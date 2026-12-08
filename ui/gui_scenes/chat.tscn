@@ -4,22 +4,19 @@
 [ext_resource type="Script" uid="uid://oibw8d8wd746" path="res://scripts/Chat/Chat.cs" id="1_kx6l5"]
 [ext_resource type="Script" uid="uid://cghja318vrvan" path="res://scripts/Chat/ChatMessageWidget.cs" id="3_6rmxk"]
 
-[node name="ChatBox" type="Control" unique_id=1393555342]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
+[node name="ChatBox" type="MarginContainer" unique_id=823134748]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(-1, 1080)
+anchors_preset = 9
 anchor_bottom = 1.0
-offset_right = -1452.0
-grow_horizontal = 2
+offset_right = 363.0
 grow_vertical = 2
+size_flags_vertical = 3
 
 [node name="Chat" type="VBoxContainer" parent="." unique_id=1710431460]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_vertical = 3
 alignment = 2
 script = ExtResource("1_kx6l5")
 ChatBubbleReference = ExtResource("1_3iwwn")
@@ -31,5 +28,8 @@ ChatterMessage = "Hi bluu"
 
 [node name="ChatMessageWidget" type="Node" parent="." unique_id=1870011942]
 script = ExtResource("3_6rmxk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1300735905]
+layout_mode = 2
 
 [connection signal="ChatMessageReceived" from="ChatMessageWidget" to="Chat" method="CreateNewBubble"]
